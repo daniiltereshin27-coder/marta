@@ -1,0 +1,89 @@
+{
+  "_comment": "Настройки сайта. null = данные ещё не пришли от клиента: на сайте выводится нейтральный текст («по запросу», «уточним»). Правится без изменения кода.",
+
+  "site": {
+    "url": "https://marta.example/",
+    "metrikaId": null,
+    "responseMinutes": null,
+    "warranty": null,
+    "contractRemote": null,
+    "warehouseAddress": null,
+    "connection": "Подключит любой электрик. Дадим схему и проконсультируем мастера.",
+    "batteryLife": null,
+    "payment": null,
+    "deliveryRegions": "ДНР, ЛНР, Запорожье, Херсон, Крым, Кубань",
+    "legal": null
+  },
+
+  "contacts": {
+    "phone": null,
+    "phoneDisplay": null,
+    "telegram": null,
+    "whatsapp": null,
+    "max": null,
+    "avito": "https://www.avito.ru/brands/i243539186",
+    "address": null,
+    "hours": null,
+    "mapCoords": null
+  },
+
+  "prices": {
+    "inverter": { "5": null, "10": null, "15": null },
+    "battery": { "5": null, "10": null, "16": null },
+    "panel": null
+  },
+  "panelsPerInverter": { "5": 6, "10": 12, "15": 18 },
+  "appliances": {
+    "light_router": { "avgW": 100, "peakW": 200 },
+    "fridge": { "avgW": 60, "peakW": 800 },
+    "gas_boiler": { "avgW": 80, "peakW": 150 },
+    "well_pump": { "avgW": 100, "peakW": 1500 },
+    "tv_pc": { "avgW": 150, "peakW": 300 },
+    "stove_kettle": { "avgW": 500, "peakW": 3000 },
+    "ac": { "avgW": 800, "peakW": 1500 },
+    "electric_heating": { "avgW": 2000, "peakW": 3000 },
+    "tools": { "avgW": 500, "peakW": 3000 }
+  },
+  "outageHours": { "upto4": 4, "4to8": 8, "8to12": 12, "over12": 16, "nogrid": 24 },
+  "simultaneity": 0.6,
+  "inverterSteps": [ { "maxKw": 4, "size": 5 }, { "maxKw": 8, "size": 10 }, { "maxKw": 12, "size": 15 } ],
+  "batterySteps": [ { "maxKwh": 5, "size": 5 }, { "maxKwh": 10, "size": 10 }, { "maxKwh": 16, "size": 16 } ],
+  "batteryUsable": 0.9,
+
+  "_autonomyComment": "Автономия в карточках комплектов считается на одном наборе приборов — так «Резерв», «Солнечный дом» и «Максимум» сравнимы между собой",
+  "kitsAutonomyBase": ["light_router", "fridge", "gas_boiler"],
+
+  "_kitsComment": "hours/price = null → считаются автоматически из ёмкости аккумулятора, приборов и цен комплектующих",
+  "kits": {
+    "reserve": { "name": "Резерв", "inverter": 5, "battery": 5, "panels": 0, "appliances": ["light_router", "fridge", "gas_boiler"], "hours": null, "price": null },
+    "home": { "name": "Солнечный дом", "inverter": 10, "battery": 10, "panels": 12, "appliances": ["light_router", "fridge", "gas_boiler", "well_pump", "tv_pc"], "hours": null, "price": null },
+    "max": { "name": "Максимум", "inverter": 15, "battery": 16, "panels": 18, "appliances": ["light_router", "fridge", "gas_boiler", "well_pump", "tv_pc", "stove_kettle", "tools"], "hours": null, "price": null }
+  },
+
+  "equipment": {
+    "inverter": { "phases": { "5": null, "10": null, "15": null } },
+    "battery": { "cells": null },
+    "panel": { "size": null }
+  },
+
+  "_regionsComment": "Карточки регионов в блоке «Как мы работаем». cities — id из списка cities ниже; срок берётся из их deliveryDays",
+  "regions": [
+    { "name": "ДНР", "cities": ["donetsk", "mariupol"] },
+    { "name": "ЛНР", "cities": ["lugansk"] },
+    { "name": "Запорожская и Херсонская области", "cities": ["melitopol"] },
+    { "name": "Ростовская область", "cities": ["taganrog"] },
+    { "name": "Крым", "cities": ["simferopol", "sevastopol"] },
+    { "name": "Кубань", "cities": ["krasnodar"] }
+  ],
+
+  "cities": [
+    { "id": "donetsk", "name": "Донецк", "in": "Донецк", "deliveryDays": null },
+    { "id": "lugansk", "name": "Луганск", "in": "Луганск", "deliveryDays": null },
+    { "id": "mariupol", "name": "Мариуполь", "in": "Мариуполь", "deliveryDays": null },
+    { "id": "melitopol", "name": "Мелитополь", "in": "Мелитополь", "deliveryDays": null },
+    { "id": "simferopol", "name": "Симферополь", "in": "Симферополь", "deliveryDays": null },
+    { "id": "sevastopol", "name": "Севастополь", "in": "Севастополь", "deliveryDays": null },
+    { "id": "krasnodar", "name": "Краснодар", "in": "Краснодар", "deliveryDays": null },
+    { "id": "taganrog", "name": "Таганрог", "in": "Таганрог", "deliveryDays": null }
+  ]
+}

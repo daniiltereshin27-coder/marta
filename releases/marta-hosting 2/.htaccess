@@ -1,0 +1,29 @@
+# Временный запрет индексации для предпросмотра сайта
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# Закрыть серверные настройки от просмотра
+<Files "send-config.php">
+  Require all denied
+</Files>
+<FilesMatch "\.(md|txt)$">
+  <If "%{REQUEST_URI} != '/robots.txt'">
+    Require all denied
+  </If>
+</FilesMatch>
+
+# Кэш статики
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType application/json "access plus 10 minutes"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+AddType image/webp .webp

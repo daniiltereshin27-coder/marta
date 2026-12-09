@@ -1,5 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /send.php
-
-Sitemap: https://marta.example/sitemap.xml
+Disallow: /

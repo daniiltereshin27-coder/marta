@@ -261,6 +261,8 @@
         var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
         if (d < bestD) { bestD = d; best = i; }
       });
+      if (track.scrollLeft <= 1) best = 0;
+      else if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 1) best = cards.length - 1;
       dots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
     }
     function later() { cancelAnimationFrame(upd._r); upd._r = requestAnimationFrame(upd); }

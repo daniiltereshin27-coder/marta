@@ -2,7 +2,7 @@
   "_comment": "Настройки сайта. null = данные ещё не пришли от клиента: на сайте выводится нейтральный текст («по запросу», «уточним»). Правится без изменения кода.",
 
   "site": {
-    "url": "https://marta.example/",
+    "url": "https://developbymmb.ru/",
     "metrikaId": null,
     "responseMinutes": null,
     "warranty": null,

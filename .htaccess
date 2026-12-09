@@ -1,3 +1,8 @@
+# Временный запрет индексации для предпросмотра сайта
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
 # Закрыть серверные настройки от просмотра
 <Files "send-config.php">
   Require all denied
